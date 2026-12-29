@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap');
+
+:root {
+  --wine: #350d1b;
+  --wine2: #5a172b;
+  --gold: #d9b66f;
+  --cream: #fff3dc;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(119,35,57,.58), transparent 55%),
+    linear-gradient(145deg, #210711, var(--wine) 55%, #1b0710);
+  font-family: Manrope, sans-serif;
+}
+body::before, body::after {
+  content: ""; position: fixed; inset: 18px; border: 1px solid rgba(217,182,111,.25);
+  pointer-events: none; z-index: 1;
+}
+body::after { inset: 25px; border-color: rgba(217,182,111,.10); }
+main { min-height: 100vh; position: relative; }
+.intro {
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; text-align: center; padding: 55px 20px;
+  transition: opacity .8s ease, transform .8s ease;
+}
+.eyebrow, .tap-label, .letter-topbar {
+  color: var(--gold); letter-spacing: .22em; font-size: 10px; font-weight: 600;
+}
+h1 {
+  font: 600 clamp(35px, 6vw, 64px)/1.05 "Cormorant Garamond", serif;
+  margin: 18px 0 12px; color: #fff0d4;
+}
+.hint { color: #e8cdbb; font-size: 13px; margin: 0 0 35px; }
+.envelope-button { border: 0; background: none; padding: 15px; cursor: pointer; perspective: 1000px; }
+.envelope {
+  position: relative; width: min(330px, 76vw); height: 215px;
+  filter: drop-shadow(0 24px 28px rgba(0,0,0,.35));
+  transition: transform .6s ease, opacity .7s ease;
+}
+.envelope-back {
+  position: absolute; inset: 0; background: #e9d8bd; border-radius: 5px;
+  box-shadow: inset 0 0 0 2px #c9a96d;
+}
+.letter-preview {
+  position: absolute; z-index: 1; left: 7%; width: 86%; height: 88%;
+  bottom: 4%; border-radius: 2px; background: linear-gradient(#fff8e9,#f2e3c9);
+  border: 1px solid #d5bd91; transition: transform 1.15s cubic-bezier(.2,.8,.2,1);
+}
+.letter-preview::before {
+  content: "С НОВЫМ ГОДОМ, МАМА!"; position: absolute; top: 28px; left: 5px; right: 5px;
+  text-align: center; color: #7a2637; font: 600 17px "Cormorant Garamond",serif;
+}
+.envelope-front {
+  position: absolute; z-index: 3; inset: 0; border-radius: 5px;
+  background: linear-gradient(145deg, #f8ebd3, #dfc79f);
+  clip-path: polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);
+}
+.envelope-front::before, .envelope-front::after {
+  content: ""; position: absolute; inset: 0;
+  background: #ead7b7; clip-path: polygon(0 0,50% 58%,0 100%);
+}
+.envelope-front::after { clip-path: polygon(100% 0,50% 58%,100% 100%); background: #e2cba5; }
+.envelope-flap {
+  position: absolute; z-index: 4; left: 0; top: 0; width: 100%; height: 58%;
+  background: linear-gradient(150deg,#fff0d5,#d8bd8e);
+  clip-path: polygon(0 0,100% 0,50% 100%);
+  transform-origin: top; transition: transform .9s ease; backface-visibility: hidden;
+}
+.seal {
+  position: absolute; z-index: 5; width: 49px; height: 49px; border-radius: 50%;
+  left: 50%; top: 54%; transform: translate(-50%,-50%);
+  display: grid; place-items: center; color: #fff0d4; font-size: 23px;
+  background: radial-gradient(circle at 35% 30%,#e6c982,#9c642d 75%);
+  border: 2px solid #f2dca6; box-shadow: 0 3px 12px #6b3b26;
+  transition: opacity .3s ease;
+}
+.tap-label { margin-top: 20px; font-size: 9px; }
+.intro.opening .envelope-flap { transform: rotateX(180deg); }
+.intro.opening .seal { opacity: 0; }
+.intro.opening .letter-preview { transform: translateY(-145px); }
+.intro.disappear { opacity: 0; transform: scale(.96); pointer-events: none; }
+
+.letter-screen {
+  position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column;
+  background: #1d080f; opacity: 0; visibility: hidden; transform: scale(.985);
+  transition: opacity .7s ease, transform .7s ease, visibility .7s;
+}
+.letter-screen.visible { opacity: 1; visibility: visible; transform: scale(1); }
+.letter-topbar {
+  min-height: 48px; display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 22px; background: #2a0a15; border-bottom: 1px solid rgba(217,182,111,.3);
+}
+.close-button {
+  border: 1px solid rgba(217,182,111,.5); border-radius: 50%; background: transparent;
+  color: var(--gold); width: 32px; height: 32px; font-size: 23px; cursor: pointer;
+}
+.pdf-frame-wrap { flex: 1; min-height: 0; padding: 8px; }
+#letterPdf { width: 100%; height: 100%; border: 0; background: #fff8eb; }
+.letter-footer {
+  text-align: center; padding: 9px; color: var(--gold); font: 600 18px "Cormorant Garamond",serif;
+}
+.snow { position: fixed; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
+.flake {
+  position: absolute; top: -12px; width: 3px; height: 3px; border-radius: 50%;
+  background: #fff0cf; opacity: .7; box-shadow: 0 0 8px #fff0cf;
+  animation: fall linear infinite;
+}
+@keyframes fall { to { transform: translate3d(35px,110vh,0); } }
+@media (max-width: 600px) {
+  body::before { inset: 9px; } body::after { inset: 14px; }
+  .envelope { height: 190px; }
+  .letter-topbar { padding: 7px 15px; }
+  .pdf-frame-wrap { padding: 0; }
+}

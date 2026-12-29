@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#350d1b">
+  <title>С Новым годом, мама!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <main>
+    <section class="intro" id="intro">
+      <div class="eyebrow">НОВОГОДНЕЕ ПОЗДРАВЛЕНИЕ</div>
+      <h1>Для самой любимой мамы</h1>
+      <p class="hint">Нажми на конверт — внутри кое-что особенное</p>
+
+      <button class="envelope-button" id="openEnvelope" aria-label="Открыть письмо">
+        <div class="envelope" id="envelope">
+          <div class="envelope-back"></div>
+          <div class="letter-preview"></div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="seal"><span>♥</span></div>
+        </div>
+      </button>
+      <div class="tap-label">НАЖМИ, ЧТОБЫ ОТКРЫТЬ</div>
+    </section>
+
+    <section class="letter-screen" id="letterScreen" aria-hidden="true">
+      <div class="letter-topbar">
+        <span>НОВОГОДНЕЕ ПИСЬМО</span>
+        <button id="closeLetter" class="close-button" aria-label="Закрыть письмо">×</button>
+      </div>
+      <div class="pdf-frame-wrap">
+        <iframe id="letterPdf" title="Письмо для мамы" src="about:blank"></iframe>
+      </div>
+      <div class="letter-footer">С любовью ❤️</div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
